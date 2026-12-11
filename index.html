@@ -20,6 +20,8 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
+@media(min-width:900px){html{scroll-padding-top:124px}}
+@media(max-width:620px){html{scroll-padding-top:108px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans Armenian","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
 h2{font-size:clamp(24px,3.2vw,32px);font-weight:800}
@@ -46,13 +48,13 @@ nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--cy);color:var(-
 .alt .pic{background:var(--bg)}
 .pic svg{width:100%;height:auto;display:block}
 .pic svg text{font:600 13px "Noto Sans Armenian",system-ui,sans-serif;fill:var(--ink)}
-.scheme{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.scheme,.pic svg.scheme,.lesson figure svg.scheme{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;overflow:visible}
 .scheme .sv-box{fill:var(--soft);stroke:var(--cy);stroke-width:1.5}
 .scheme .sv-src{fill:var(--bg);stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 3}
 .scheme .sv-tank{fill:var(--bg);stroke:var(--cy);stroke-width:1.5;stroke-dasharray:6 3}
 .scheme .sv-out{fill:light-dark(#e6f6ee,#0f2e22);stroke:var(--ok);stroke-width:1.8}
-.scheme text.sv-t{font:700 13px "Noto Sans Armenian",system-ui,sans-serif;fill:var(--ink)}
-.scheme text.sv-s{font:400 11px "Noto Sans Armenian",system-ui,sans-serif;fill:var(--mut)}
+.scheme text.sv-t{font:700 12.5px "Noto Sans Armenian",system-ui,sans-serif;fill:var(--ink)}
+.scheme text.sv-s{font:400 10px "Noto Sans Armenian",system-ui,sans-serif;fill:var(--mut)}
 .scheme text.sv-n{font:600 10.5px "Noto Sans Armenian",system-ui,sans-serif;fill:var(--mut)}
 .scheme .sv-l{stroke:var(--cy);stroke-width:2;fill:none}
 .scheme .sv-d{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:4 3;fill:none}
@@ -70,7 +72,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mut);font-size:14px}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.big td:first-child{color:var(--salt)}
+tr.dmx td:first-child{color:var(--salt)}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--cy) 16%,transparent);color:var(--cy);white-space:nowrap}
 .pill.x{background:color-mix(in srgb,var(--salt) 16%,transparent);color:var(--salt)}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin:12px 0}
@@ -86,6 +88,7 @@ details p{color:var(--ok);font-weight:600}
 .top a{flex:none;color:#cfe3f5;text-decoration:none;font-size:15px;padding:8px 14px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
 .top a.on{background:#fff;color:var(--deep);font-weight:600}
 .top a:focus-visible{outline:2px solid #7fe3f7}
+@media(max-width:620px){.top{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 8px;overflow:visible}.top b{display:none}.top a{justify-content:center;padding:6px 4px;font-size:14px;min-height:40px}}
 @media(min-width:900px){nav.scroll{top:56px}}
 .view{display:none}
 .view.on{display:block}
@@ -121,7 +124,9 @@ details p{color:var(--ok);font-weight:600}
 .opt.r{background:color-mix(in srgb,var(--ok) 15%,var(--bg));border-color:var(--ok)}
 .opt.w{background:color-mix(in srgb,var(--salt) 15%,var(--bg));border-color:var(--salt)}
 .why{margin-top:10px}
-.big{font-size:44px;font-weight:800;color:var(--cy)}
+.quiz .big{font-size:44px;font-weight:800;color:var(--cy)}
+h1,h2,h3,.lc b{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:600px){h1{font-size:clamp(22px,6.6vw,28px)}}
 .mist{border-top:1px solid var(--line);padding:8px 0;font-size:15px}
 .mist b{display:block}
 .filter{font:inherit;font-size:16px;width:100%;max-width:520px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 12px}
@@ -142,6 +147,12 @@ details p{color:var(--ok);font-weight:600}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}
 .toc button{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
 .toc button:hover{border-color:var(--cy)}
+@media(max-width:620px){.tbl.hs{overflow:visible}.tbl.hs table,.tbl.hs tbody{display:block}.tbl.hs tr.hr{display:none}.tbl.hs tr.ttl td,.kvt tr.ttl td{font-weight:700}.tbl.hs td:first-child{font-weight:700}.tbl.hs tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.tbl.hs td{display:block;border:0;padding:2px 0}.tbl.hs td:empty{display:none}.tbl.hs td[data-h]::before{content:attr(data-h);display:block;font-size:12px;color:var(--mut)}}
+@media(max-width:620px){.tbl.kvt{overflow:visible}.kvt table,.kvt tbody{display:block}.kvt tr:first-child:not(.ttl){display:none}.kvt tr{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;column-gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.kvt td{border:0;padding:0;display:block}.kvt td:empty{display:none}.kvt .kn{grid-column:1;color:var(--mut);font-size:12px}.kvt .kt{grid-column:2}.kvt .kv{grid-column:3;grid-row:1;font-weight:700;color:var(--cy);text-align:right}.kvt .ku{grid-column:3;grid-row:2;font-size:12px;color:var(--mut);text-align:right}}
+details.tocw{margin:12px 0 20px}
+details.tocw summary{min-height:44px;display:flex;align-items:center;font-weight:600}
+details.tocw .toc{margin:8px 0 14px}
+.key a{display:block;padding:6px 0}
 .hit{border-bottom:1px solid var(--line);padding:10px 0}
 .hit a{font-weight:600;color:var(--cy)}
 .hit p{margin:4px 0 0;font-size:15px}
@@ -799,7 +810,7 @@ const DP=[
  ["7","Անտիսկալանտ","Միշտ, RO մուտք","FE-8","DME 2-18","2,5 լ/ժ · 18 բար","0,15 լ/ժ",0],
  ["8","Ալկալի (NaOH)","RO-2-ից հետո","CE-12 > 1,9–2,0","DME 2-18","2,5 լ/ժ · 18 բար","նշված չէ",0]
 ];
-document.getElementById("dp").innerHTML=DP.map(r=>'<tr'+(r[7]?' class="big"':'')+'><td><b>Dpump-'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td><span class="pill'+(r[7]?' x':'')+'">'+esc(r[4])+'</span></td><td class="n">'+esc(r[5])+'</td><td class="n">'+esc(r[6])+'</td></tr>').join("");
+document.getElementById("dp").innerHTML=DP.map(r=>'<tr'+(r[7]?' class="dmx"':'')+'><td><b>Dpump-'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td><span class="pill'+(r[7]?' x':'')+'">'+esc(r[4])+'</span></td><td class="n">'+esc(r[5])+'</td><td class="n">'+esc(r[6])+'</td></tr>').join("");
 
 const Q=[
  ["Ի՞նչ է օսմոսը։","Ջուրն ինքն իրեն անցնում է կիսաթափանցելի մեմբրանով մաքուր կողմից դեպի աղի կողմ։"],
@@ -1021,7 +1032,20 @@ function hBlock(b,i){
  const id=' id="hb'+i+'"';
  if(b[0]==="h")return "<h3"+id+">"+inl(b[1])+"</h3>";
  if(b[0]==="li")return "<ul"+id+"><li>"+inl(b[1])+"</li></ul>";
- if(b[0]==="t")return '<div class="tbl"'+id+"><table>"+b[1].map(r=>"<tr>"+r.map(c=>"<td>"+inl(c)+"</td>").join("")+"</tr>").join("")+"</table></div>";
+ if(b[0]==="t"){
+  const mx=Math.max(...b[1].map(r=>r.length));
+  if(/^№/.test(String(b[1][0][0]).trim())&&/Значение/.test(b[1][0].join(" "))){
+   const cl=(c,ci,n)=>ci===0?"kn":ci===n-1?"kv":ci===n-2?"ku":"kt";
+   return '<div class="tbl kvt"'+id+"><table>"+b[1].map(r=>"<tr>"+r.map((c,ci)=>'<td class="'+(r.length>=3?cl(c,ci,r.length):"kt")+'">'+inl(c)+"</td>").join("")+"</tr>").join("")+"</table></div>";
+  }
+  const R=b[1],title=R[0].length===1&&R.length>2;
+  if(title&&mx===4&&R.slice(1).filter(r=>/^\d+\.?$/.test(String(r[0]).trim())).length>=(R.length-1)*.6)
+   return '<div class="tbl kvt"'+id+"><table>"+R.map((r,ri)=>"<tr"+(ri?"":' class="ttl"')+">"+r.map((c,ci)=>'<td class="'+(ri&&r.length===4?["kn","kt","ku","kv"][ci]:"kt")+'">'+inl(c)+"</td>").join("")+"</tr>").join("")+"</table></div>";
+  const hi=R[0].length===mx?0:title&&R[1].length===mx&&/№|Наимен|Обознач/.test(R[1].join(" "))?1:-1;
+  const hd=hi>=0?R[hi].map(x=>String(x).replace(/\s+/g," ").trim()):null;
+  const st=mx>=4;
+  return '<div class="tbl'+(st?" hs":"")+'"'+id+"><table>"+R.map((r,ri)=>"<tr"+(ri===hi?' class="hr"':r.length===1&&mx>1?' class="ttl"':"")+">"+r.map((c,ci)=>"<td"+(hd&&ri>hi&&r.length===mx&&hd[ci]?' data-h="'+esc(hd[ci])+'"':"")+(r.length===1&&mx>1?' colspan="'+mx+'"':"")+">"+inl(c)+"</td>").join("")+"</tr>").join("")+"</table></div>";
+ }
  if(b[0]==="i")return '<figure'+id+(/\.wmf$/.test(b[2]||"")?' class="eq"':"")+'><img src="'+b[1]+'" alt="Սխեմա հրահանգից" loading="lazy"></figure>';
  return "<p"+id+">"+inl(b[1])+"</p>";
 }
@@ -1044,8 +1068,8 @@ function openCh(id){
  const heads=c.b.map((b,k)=>[b,k]).filter(([b])=>b[0]==="h"&&String(b[1]).length<90);
  const ls=ALL.filter(l=>LCH[l.id]===id);
  $("#g-doc").innerHTML='<a class="btn" href="#hrahang">‹ Բոլոր գլուխները</a><h1 style="font-size:clamp(28px,4vw,40px);margin-top:18px">'+esc(c.n)+'</h1><p class="src">Բնօրինակ՝ '+esc(c.ru||"")+"</p>"+
-  (ls.length?'<div class="key">Հայերեն դասեր այս գլխի համար՝ '+ls.map(l=>'<a href="#'+esc(l.id)+'">'+esc(l.title)+"</a>").join(", ")+"</div>":"")+
-  (heads.length>3?'<div class="toc">'+heads.map(([b,k])=>'<button data-k="'+k+'">'+esc(b[1])+"</button>").join("")+"</div>":"")+
+  (ls.length?'<div class="key">Հայերեն դասեր այս գլխի համար՝ '+ls.map(l=>'<a href="#'+esc(l.id)+'">'+esc(l.title)+"</a>").join("")+"</div>":"")+
+  (heads.length>3?'<details class="tocw"'+(matchMedia("(min-width:700px)").matches?" open":"")+'><summary>Բովանդակություն ('+heads.length+')</summary><div class="toc">'+heads.map(([b,k])=>'<button data-k="'+k+'">'+esc(b[1])+"</button>").join("")+"</div></details>":"")+
   '<div class="doc">'+c.b.map(hBlock).join("")+'</div><div class="row">'+(pv?'<a class="btn" href="#h-'+pv.id+'">‹ '+esc(pv.n)+"</a>":"")+(nx?'<a class="btn p" href="#h-'+nx.id+'">'+esc(nx.n)+" ›</a>":"")+"</div>";
  $("#g-doc").querySelectorAll(".toc button").forEach(b=>b.onclick=()=>{const e=$("#hb"+b.dataset.k);if(e)e.scrollIntoView({block:"start",behavior:"smooth"})});
 }
